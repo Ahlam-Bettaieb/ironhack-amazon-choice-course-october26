@@ -1,4 +1,4 @@
-# Foodwagon app — Supabase
+# Foodwagon app — Supabase (no authentication)
 
 This is the Foodwagon app from lesson 19, with restaurant reads and CRUD operations backed by Supabase.
 
@@ -14,6 +14,8 @@ This is the Foodwagon app from lesson 19, with restaurant reads and CRUD operati
    npm run dev
    ```
 
-`supabase/setup.sql` grants anonymous users permission to read and manage restaurant rows so the unauthenticated demo can demonstrate CRUD. This is intentionally permissive for local/course use; do not use this policy for a public production app. Add authentication and restrict the row-level security policies before deploying.
+This copy does not use user authentication. Anyone with access to the app can browse and manage restaurant entries.
+
+The SQL grants anonymous users permission to read and manage restaurant rows to support the no-auth course demo. This policy is intentionally permissive; do not use it for a public production app.
 
 The restaurant list, detail, create, update, and delete operations all use the Supabase `restaurants` table. Other static homepage content remains in `src/data`.

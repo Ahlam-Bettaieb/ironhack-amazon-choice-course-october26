@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import FeaturedRestaurantsSection from '../components/FeaturedRestaurantsSection.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import topCitiesData from '../data/top-cities.json'
-import { getRestaurants } from '../lib/restaurants'
+import { getRestaurants } from '../lib/restaurants.js'
 
 const restaurants = ref([])
 const topCities = ref(topCitiesData)

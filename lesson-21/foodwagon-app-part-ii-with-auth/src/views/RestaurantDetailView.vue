@@ -1,11 +1,12 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { inject, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import RestaurantDetail from '../components/RestaurantDetail.vue'
-import { deleteRestaurant as removeRestaurant, getRestaurant } from '../lib/restaurants'
+import { deleteRestaurant as removeRestaurant, getRestaurant } from '../lib/restaurants.js'
 
 const route = useRoute()
 const router = useRouter()
+const authUser = inject('authUser')
 const restaurant = ref(null)
 const isLoading = ref(true)
 const isDeleting = ref(false)
@@ -43,7 +44,7 @@ const deleteRestaurant = async () => {
   <main class="detail-page">
     <div class="page-actions">
       <RouterLink to="/restaurants" class="back-link">← Back to restaurants</RouterLink>
-      <div v-if="restaurant" class="restaurant-actions">
+      <div v-if="restaurant && authUser" class="restaurant-actions">
         <RouterLink :to="`/restaurants/${restaurant.id}/edit`" class="edit-button">
           Edit
         </RouterLink>

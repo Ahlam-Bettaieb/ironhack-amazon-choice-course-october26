@@ -8,7 +8,7 @@ import OrderCtaSection from '../components/OrderCtaSection.vue'
 import PopularItemsSection from '../components/PopularItemsSection.vue'
 import flashDealsData from '../data/flash-deals.json'
 import popularItemsData from '../data/popular-items.json'
-import { getRestaurants } from '../lib/restaurants'
+import { getRestaurants } from '../lib/restaurants.js'
 
 const flashDeals = ref(flashDealsData)
 const popularItems = ref(popularItemsData)
