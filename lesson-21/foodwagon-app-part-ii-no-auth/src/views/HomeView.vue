@@ -7,11 +7,12 @@ import HowItWorksSection from '../components/HowItWorksSection.vue'
 import OrderCtaSection from '../components/OrderCtaSection.vue'
 import PopularItemsSection from '../components/PopularItemsSection.vue'
 import flashDealsData from '../data/flash-deals.json'
-import popularItemsData from '../data/popular-items.json'
+
 import { getRestaurants } from '../lib/restaurants.js'
+import { getPopularItems } from '../lib/items.js'
 
 const flashDeals = ref(flashDealsData)
-const popularItems = ref(popularItemsData)
+const popularItems = ref([])
 const restaurants = ref([])
 const isLoadingRestaurants = ref(true)
 const restaurantsError = ref('')
@@ -19,6 +20,7 @@ const restaurantsError = ref('')
 onMounted(async () => {
   try {
     restaurants.value = await getRestaurants()
+    popularItems.value = await getPopularItems()
   } catch (error) {
     restaurantsError.value = error instanceof Error ? error.message : 'Unable to load restaurants'
   } finally {
